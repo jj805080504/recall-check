@@ -1,0 +1,24 @@
+/* RECALL CHECK (리콜된 추천) Design Tokens — Automotive Safety Inspection Sheet
+   Zero gradients, zero emoji icons, zero glassmorphism, zero left-stripe cards. */
+:root {
+  --paper: #f5f2ea;
+  --paper-bright: #fffdf9;
+  --paper-band: #ece7db;
+  --paper-hover: #efeae0;
+  --ink: #15171a;
+  --ink-secondary: #424750;
+  --ink-muted: #6c727d;
+  --rule: #d6cfc0;
+  --rule-strong: #15171a;
+  --crimson: #b91c1c;
+  --crimson-soft: #fae6e6;
+  --amber: #9a5b13;
+  --amber-soft: #f6ecd5;
+  --forest: #155e42;
+  --forest-soft: #e4f2eb;
+  --font-serif: "Noto Serif KR", Georgia, serif;
+  --font-sans: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --container-max: 1180px;
+  --tap-min: 44px;
+}

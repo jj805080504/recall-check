@@ -1,0 +1,60 @@
+/* RECALL CHECK Mobile-First Responsive Layout (375px / 720px / 980px)
+   Verified 0px horizontal overflow (scrollWidth <= 375).
+   On mobile, the VIN/OCR Scanner + Safety Inspection Sheet appear IMMEDIATELY above the fold. */
+.mobile-cards { display: none; }
+.mobile-car-strip { display: none; }
+
+@media (max-width: 980px) {
+  .studio-grid, .detail-grid, .audit-strip, .two-col-dir, .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .inspection-column { order: -1; position: static; }
+  .mobile-car-strip { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; margin-bottom: 8px; padding-bottom: 2px; scrollbar-width: none; }
+  .mobile-car-strip::-webkit-scrollbar { display: none; }
+  .mobile-car-strip .quick-chip { flex: 0 0 auto; white-space: nowrap; }
+  .audit-col { border-right: none; border-bottom: 1px solid var(--rule); padding: 16px 0; }
+  .audit-col:last-child { border-bottom: none; }
+}
+
+@media (max-width: 720px) {
+  .container { padding: 0 14px; }
+  .masthead-top { font-size: 11px; padding: 6px 0; gap: 2px 8px; }
+  .masthead-right-note { display: none; }
+  .masthead-main { padding: 9px 0 8px; gap: 6px 12px; }
+  .brand-title { font-size: 21px; }
+  .brand-en { font-size: 9.5px; }
+  .nav-links { width: 100%; gap: 2px 11px; font-size: 12px; border-top: 1px solid var(--rule); padding-top: 5px; }
+  .nav-link { padding: 3px 0; }
+  .hero-block { padding: 10px 0 8px; }
+  .hero-headline { font-size: 20px; line-height: 1.25; }
+  .hero-deck { font-size: 12px; margin-top: 4px; line-height: 1.44; }
+  .omission-ribbon { flex-direction: column; align-items: flex-start; gap: 4px; padding: 8px 11px; font-size: 12px; }
+  .scanner-panel { padding: 10px 11px; margin-bottom: 10px; }
+  .scanner-head-row { gap: 8px; }
+  .scanner-headline { font-size: 12px; }
+  .scanner-btn-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 5px; }
+  .scan-btn { min-height: 36px; padding: 0 8px; font-size: 11.5px; width: 100%; }
+  .vin-form-row { flex-direction: column; align-items: stretch; }
+  .vin-input { width: 100%; }
+  .scan-tray { flex-direction: column; gap: 10px; }
+  .scan-thumb-wrap { width: 112px; }
+  .studio-grid { gap: 14px; padding-bottom: 18px; }
+  .car-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .car-card { min-height: 62px; padding: 8px 9px; }
+  .sheet-top-bar { font-size: 10px; padding: 7px 12px; white-space: nowrap; }
+  .sheet-body { padding: 13px; }
+  .sheet-title { font-size: 18px; }
+  .sheet-big-num { font-size: 26px; }
+  .sheet-stamp { font-size: 11px; padding: 3px 8px; }
+  .picker-panel, .paper-panel, .dir-box { padding: 14px; }
+  .desktop-table { display: none; }
+  .mobile-cards { display: flex; flex-direction: column; gap: 10px; }
+  .detail-title { font-size: 24px; }
+  .detail-actions { width: 100%; flex-direction: column; align-items: stretch; }
+  .detail-actions > a, .detail-actions > button { width: 100%; }
+}
+
+@media (max-width: 400px) {
+  .sheet-big-num { font-size: 24px; }
+  .car-grid { gap: 6px; }
+}
