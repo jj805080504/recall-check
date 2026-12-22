@@ -20,19 +20,17 @@ export function buildHomeMetadata(live?: {
   vehiclesWithRecalls?: number;
   vehiclesTracked?: number;
 }): Metadata {
-  const title = "리콜된 추천 — AI가 추천한 첫 차·SUV·전기차, 계약 전 공식 리콜 대조표";
+  const title = "리콜된 추천 — AI 답변 원문에 빠진 공식 리콜을 빨간펜으로 긋는 계약 전 확인표";
   const description = live?.totalAnswers
     ? `${live.weekLabel ?? "이번 주"} GenRank.com 한국어 자동차 AI 답변 ${live.totalAnswers}편 중 리콜 언급은 ${
         live.recallMentions ?? 0
-      }편. 반면 AI 추천 주요 ${live.vehiclesTracked ?? 18}종 중 ${live.vehiclesWithRecalls ?? 18}종에서 공식 리콜 ${
-        live.totalCampaigns ?? 0
-      }건 확인. 차량등록증·차대번호(VIN) 로컬 OCR로 계약 직전 리콜을 즉시 조회합니다.`
-    : "AI가 추천한 승용차·SUV·전기차 답변에서 빠진 공식 제작결함 리콜을 NHTSA·국토부 자동차리콜센터와 실시간 대조하고 차대번호(VIN) 로컬 OCR로 검증합니다.";
+      }편. 실제 AI 추천 답변 원문 위에 NHTSA·국토부 공식 리콜 ${live.totalCampaigns ?? 0}건을 빨간펜으로 교정하고 딜러 확인 체크리스트·문자를 바로 만듭니다.`
+    : "GenRank.com 한국어 자동차 AI 답변 원문 위에 빠진 공식 제작결함 리콜을 빨간펜으로 교정하고 계약 전 딜러 확인 체크리스트를 만드는 웹 서비스입니다.";
 
   const image = ogUrl({
-    kicker: `RECALL CHECK · ${live?.weekLabel ?? "GENRANK.COM"}`,
-    title: `AI 자동차 답변 ${live?.totalAnswers ?? 54}편 중 리콜 언급 ${live?.recallMentions ?? 0}편`,
-    sub: "차량등록증·차대번호(VIN) 로컬 OCR × GenRank 추천 순위 × 공식 정부 리콜 대조표",
+    kicker: `AI ANSWER REDLINE · ${live?.weekLabel ?? "GENRANK.COM"}`,
+    title: `AI 자동차 답변 ${live?.totalAnswers ?? 72}편 중 리콜 언급 ${live?.recallMentions ?? 0}편`,
+    sub: "GenRank 실제 AI 답변 원문 빨간펜 교정 × NHTSA·국토부 공식 리콜 × 전시장 현장 확인표",
     badge: `${live?.totalCampaigns ?? "실시간"}건 공식 리콜`,
     tone: "crimson",
   });

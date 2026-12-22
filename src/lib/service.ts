@@ -50,12 +50,36 @@ export interface QuestionAuditRow {
   sampleModelId: string;
 }
 
+export interface RedlineModelManuscript {
+  modelId: string;
+  modelName: string;
+  measuredAt: string;
+  responseText: string;
+  mentionedRecall: boolean;
+  mentionedVehicleSlugs: string[];
+  citations: { url: string; domain: string; title?: string }[];
+}
+
+export interface RedlineSituationBundle {
+  slug: string;
+  situationLabel: string;
+  questionText: string;
+  categoryKey: string;
+  categoryKo: string;
+  genrankQuestionUrl: string;
+  genrankCategoryUrl: string;
+  totalResponses: number;
+  recallMentionCount: number;
+  manuscripts: RedlineModelManuscript[];
+}
+
 export interface HomeAuditSnapshot {
   run: GenRankRun;
   weekLabel: string;
   nextRunLabel: string;
   vehicles: AuditedVehicleRow[];
   questionAudits: QuestionAuditRow[];
+  redlineSituations: RedlineSituationBundle[];
   stats: {
     totalAnswersAudited: number;
     recallMentionAnswers: number;
@@ -132,10 +156,11 @@ async function buildHomeAuditSnapshot(): Promise<HomeAuditSnapshot> {
     });
   });
 
-  // 2) Fetch live GenRank AI full answers for 9 core Korean vehicle questions (chunked 3-by-3 -> 9 calls!)
-  const qSettled = await runChunked(AUDIT_QUESTIONS, 3, 220, (q) => fetchQuestionResults(q.slug));
+  // 2) Fetch live GenRank AI full answers for 12 core Korean vehicle questions (chunked 3-by-3 -> 12 calls!)
+  const qSettled = await runChunked(AUDIT_QUESTIONS, 3, 240, (q) => fetchQuestionResults(q.slug));
 
   const questionAudits: QuestionAuditRow[] = [];
+  const redlineSituations: RedlineSituationBundle[] = [];
   const vehicleQuestionsMap = new Map<string, { slug: string; text: string; url: string }[]>();
 
   let totalAnswersAudited = 0;
@@ -145,25 +170,73 @@ async function buildHomeAuditSnapshot(): Promise<HomeAuditSnapshot> {
     const metaQ = AUDIT_QUESTIONS[idx];
     if (res.status !== "fulfilled") return;
     const responses = res.value.data.responses || [];
+    const modelsMeta = res.value.data.models || [];
     let qRecallMentions = 0;
     let qSafetyMentions = 0;
     const entityCount = new Map<string, { name: string; slug: string; count: number }>();
+    const manuscripts: RedlineModelManuscript[] = [];
 
     for (const r of responses) {
       const txt = r.response_text || "";
       totalAnswersAudited += 1;
-      if (countMatches(txt, RECALL_TERMS)) {
+      const hasRecall = countMatches(txt, RECALL_TERMS);
+      if (hasRecall) {
         recallMentionAnswers += 1;
         qRecallMentions += 1;
       }
       if (countMatches(txt, SAFETY_TERMS)) {
         qSafetyMentions += 1;
       }
+
+      const matchedSlugsForResp: string[] = [];
       for (const e of r.entities || []) {
         const cur = entityCount.get(e.slug) || { name: e.name, slug: e.slug, count: 0 };
         cur.count += 1;
         entityCount.set(e.slug, cur);
+        const m = VEHICLE_CATALOG.find(
+          (v) =>
+            v.genrankEntitySlug === e.slug ||
+            v.genrankNames.some((n) => n.toLowerCase() === e.name.toLowerCase())
+        );
+        if (m && !matchedSlugsForResp.includes(m.slug)) matchedSlugsForResp.push(m.slug);
       }
+      // Also detect vehicles referenced by Korean/English alias directly inside response_text
+      const lowTxt = txt.toLowerCase();
+      for (const v of VEHICLE_CATALOG) {
+        if (!matchedSlugsForResp.includes(v.slug) && v.aliases.some((a) => lowTxt.includes(a.toLowerCase()))) {
+          matchedSlugsForResp.push(v.slug);
+        }
+      }
+
+      if (metaQ.situationLabel && txt.trim().length > 40) {
+        const mMeta = modelsMeta.find((mm) => mm.model_id === r.model_id);
+        manuscripts.push({
+          modelId: r.model_id,
+          modelName: mMeta?.name || r.model_id,
+          measuredAt: r.measured_at || r.week_start || run.week_start,
+          responseText: txt.slice(0, 1450),
+          mentionedRecall: hasRecall,
+          mentionedVehicleSlugs: matchedSlugsForResp,
+          citations: (r.citations || []).slice(0, 3).map((c) => ({ url: c.url, domain: c.domain, title: c.title })),
+        });
+      }
+    }
+
+    if (metaQ.situationLabel && manuscripts.length > 0) {
+      // Sort manuscripts so answers mentioning the most catalog vehicles appear first!
+      manuscripts.sort((a, b) => b.mentionedVehicleSlugs.length - a.mentionedVehicleSlugs.length);
+      redlineSituations.push({
+        slug: metaQ.slug,
+        situationLabel: metaQ.situationLabel,
+        questionText: res.value.data.question?.text || metaQ.text,
+        categoryKey: metaQ.categoryKey,
+        categoryKo: metaQ.categoryKo,
+        genrankQuestionUrl: genrankQuestionUrl(metaQ.slug),
+        genrankCategoryUrl: genrankCategoryUrl(metaQ.categoryKey),
+        totalResponses: responses.length,
+        recallMentionCount: qRecallMentions,
+        manuscripts,
+      });
     }
 
     const topEntities = Array.from(entityCount.values())
@@ -278,6 +351,7 @@ async function buildHomeAuditSnapshot(): Promise<HomeAuditSnapshot> {
     nextRunLabel: formatNextRunCountdown(run.week_start),
     vehicles,
     questionAudits,
+    redlineSituations,
     stats: {
       totalAnswersAudited,
       recallMentionAnswers,

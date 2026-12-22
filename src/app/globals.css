@@ -203,3 +203,71 @@ button, input, select, textarea { font-family: inherit; }
 
 .site-footer { margin-top: 34px; border-top: 3px double var(--rule-strong); background: var(--paper-bright); padding: 22px 0 32px; font-size: 13px; color: var(--ink-secondary); }
 .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 22px; }
+
+/* AI ANSWER REDLINE PROOFREADING MANUSCRIPT (v2 Core Centerpiece) */
+.situation-bar { display: flex; flex-wrap: wrap; gap: 7px; margin: 4px 0 14px; }
+.sit-btn {
+  appearance: none; min-height: 40px; padding: 0 14px; border: 1px solid var(--rule-strong);
+  background: var(--paper-bright); color: var(--ink); font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.sit-btn:hover { background: var(--paper-band); }
+.sit-btn[data-active="true"] { background: var(--ink); color: var(--paper-bright); border-color: var(--ink); }
+.sit-btn-accent { border-color: var(--crimson); color: var(--crimson); }
+.sit-btn-accent[data-active="true"] { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+
+.manuscript-panel {
+  background: var(--paper-bright); border: 1px solid var(--rule-strong); border-top: 3px solid var(--crimson);
+  padding: 16px 20px 18px;
+}
+.manuscript-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px 14px;
+  padding-bottom: 10px; border-bottom: 1px solid var(--rule);
+}
+.model-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.manuscript-verdict {
+  margin-top: 10px; padding: 8px 12px; background: var(--paper); border: 1px solid var(--rule);
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; font-size: 12.5px; word-break: keep-all;
+}
+.manuscript-paper {
+  margin-top: 12px; padding: 16px 18px; background: #fffefb; border: 1px dashed var(--ink-muted);
+  font-size: 14.5px; line-height: 1.88; color: var(--ink); white-space: pre-line; word-break: keep-all;
+}
+.redline-group { display: inline; }
+.redline-car {
+  background: var(--crimson-soft); color: var(--ink); font-weight: 700; padding: 1px 4px;
+  border-bottom: 2px solid var(--crimson);
+}
+.redline-car[data-focused="true"] { background: #f8d2d2; }
+.redline-caret {
+  appearance: none; display: inline-flex; align-items: center; vertical-align: baseline;
+  margin: 0 4px 0 3px; padding: 1px 7px; border: 1px solid var(--crimson); background: var(--crimson);
+  color: #fff; font-family: var(--font-mono); font-size: 11px; font-weight: 700; line-height: 1.45;
+  cursor: pointer;
+}
+.redline-caret:hover { background: #991b1b; }
+.redline-caret[data-focused="true"] { box-shadow: 0 0 0 2px var(--ink); }
+
+.provenance-strip { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule); }
+.prov-pill {
+  display: inline-flex; align-items: center; gap: 7px; padding: 5px 9px;
+  background: var(--paper); border: 1px solid var(--rule); font-size: 12px;
+}
+.prov-pill[data-focused="true"] { border-color: var(--crimson); background: var(--crimson-soft); }
+.prov-select-btn { appearance: none; background: none; border: none; padding: 0; cursor: pointer; font-size: 12.5px; color: var(--ink); }
+
+.mini-yr-btn {
+  appearance: none; border: 1px solid var(--rule); background: var(--paper); color: var(--ink-secondary);
+  padding: 2px 8px; min-height: 28px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; cursor: pointer;
+}
+.mini-yr-btn[data-active="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+.campaign-item[data-checked="true"] { opacity: 0.58; }
+.sev-done { background: var(--forest-soft); color: var(--forest); }
+.strike-text { text-decoration: line-through; color: var(--ink-muted); font-weight: 400; }
+.check-ask-btn {
+  appearance: none; border: 1px solid var(--ink); background: var(--paper); color: var(--ink);
+  padding: 3px 8px; min-height: 28px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+}
+.check-ask-btn:hover { background: var(--ink); color: #fff; }
+.check-ask-btn[data-checked="true"] { border-color: var(--forest); background: var(--forest-soft); color: var(--forest); }
+.garage-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 10px; padding: 5px 0; border-top: 1px dotted #b5d6c7; }

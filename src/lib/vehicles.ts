@@ -24,15 +24,18 @@ export const VEHICLE_CATEGORIES: { key: string; labelKo: string; segment: Vehicl
   { key: "products-vehicles-cars", labelKo: "승용차 · 첫 차 세단", segment: "sedan", descKo: "생애 첫 차·가성비 세단 AI 추천 순위 × 공식 리콜" },
 ];
 
-/** 9 core real GenRank Korean vehicle purchase questions (9 x 6 AI models = 54 full AI answers audited live every week!) */
-export const AUDIT_QUESTIONS: { slug: string; text: string; categoryKey: string; categoryKo: string }[] = [
-  { slug: "cars-first-time-buyers-ko", text: "생애 첫 차로 좋은 승용차는?", categoryKey: "products-vehicles-cars", categoryKo: "승용차" },
+/** 12 core real GenRank Korean vehicle purchase questions (12 x 6 AI models = 72 full AI answers audited live every week!) */
+export const AUDIT_QUESTIONS: { slug: string; text: string; categoryKey: string; categoryKo: string; situationLabel?: string }[] = [
+  { slug: "suvs-families-ko", text: "가족용으로 좋은 SUV는?", categoryKey: "products-vehicles-suvs", categoryKo: "SUV", situationLabel: "가족용 SUV" },
+  { slug: "vehicles-ev-best-general", text: "요즘 살 만한 전기차 추천해 줘", categoryKey: "products-vehicles-ev", categoryKo: "전기차", situationLabel: "전기차 (EV)" },
+  { slug: "cars-first-time-buyers-ko", text: "생애 첫 차로 좋은 승용차는?", categoryKey: "products-vehicles-cars", categoryKo: "승용차", situationLabel: "생애 첫 차" },
+  { slug: "vehicles-suvs-best-general-3", text: "하이브리드 SUV 추천해 줘", categoryKey: "products-vehicles-suvs", categoryKo: "SUV", situationLabel: "하이브리드 SUV" },
   { slug: "sedans-offer-value-money-ko", text: "가성비 좋은 세단은?", categoryKey: "products-vehicles-cars", categoryKo: "승용차" },
   { slug: "vehicles-cars-best-general-2", text: "연비 좋은 하이브리드 세단 추천해 줘", categoryKey: "products-vehicles-cars", categoryKo: "승용차" },
-  { slug: "suvs-families-ko", text: "가족용으로 좋은 SUV는?", categoryKey: "products-vehicles-suvs", categoryKo: "SUV" },
+  { slug: "vehicles-cars-best-general-4", text: "고급 세단 추천해 줘", categoryKey: "products-vehicles-cars", categoryKo: "승용차" },
   { slug: "suvs-offer-value-price-ko", text: "가성비 좋은 SUV는?", categoryKey: "products-vehicles-suvs", categoryKo: "SUV" },
-  { slug: "vehicles-suvs-best-general-3", text: "하이브리드 SUV 추천해 줘", categoryKey: "products-vehicles-suvs", categoryKo: "SUV" },
-  { slug: "vehicles-ev-best-general", text: "요즘 살 만한 전기차 추천해 줘", categoryKey: "products-vehicles-ev", categoryKo: "전기차" },
+  { slug: "vehicles-suvs-best-general-2", text: "소형 SUV 추천해 줘", categoryKey: "products-vehicles-suvs", categoryKo: "SUV" },
+  { slug: "vehicles-suvs-best-general-4", text: "7인승 대형 SUV 추천해 줘", categoryKey: "products-vehicles-suvs", categoryKo: "SUV" },
   { slug: "electric-cars-offer-value-money-ko", text: "가성비 좋은 전기차는?", categoryKey: "products-vehicles-ev", categoryKo: "전기차" },
   { slug: "electric-cars-long-distance-driving-ko", text: "장거리 주행에 좋은 전기차는?", categoryKey: "products-vehicles-ev", categoryKo: "전기차" },
 ];
