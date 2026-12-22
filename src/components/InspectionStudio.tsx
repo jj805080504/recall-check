@@ -166,7 +166,7 @@ export function InspectionStudio({
     const now = new Date();
     const target = new Date(now.getTime() + 7 * 86400_000);
     const ymd = `${target.getFullYear()}${String(target.getMonth() + 1).padStart(2, "0")}${String(target.getDate()).padStart(2, "0")}`;
-    const shareFull = `https://recall-check.vercel.app${reportHref}`;
+    const shareFull = `https://recall-check-kappa.vercel.app${reportHref}`;
     const ics = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",

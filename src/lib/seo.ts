@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { AUDIT_QUESTIONS, findVehicleBySlug, VEHICLE_CATEGORIES } from "./vehicles";
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://recall-check.vercel.app";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://recall-check-kappa.vercel.app";
 
 function ogUrl(params: Record<string, string | undefined>): string {
   const qs = new URLSearchParams();
